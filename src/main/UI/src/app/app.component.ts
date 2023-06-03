@@ -3,9 +3,7 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {HttpClient, HttpResponse,HttpHeaders} from "@angular/common/http";
 import { Observable } from 'rxjs';
 import {map} from "rxjs/operators";
-
-
-
+import { WelcomeService } from './welcome.service';
 
 
 @Component({
@@ -15,7 +13,15 @@ import {map} from "rxjs/operators";
 })
 export class AppComponent implements OnInit{
 
-  constructor(private httpClient:HttpClient){}
+  // Adding a new field for the welcome message
+  welcomeMessage: any;
+
+  constructor(
+    private httpClient: HttpClient,
+    private welcomeService: WelcomeService
+  ) {
+    this.welcomeMessage = '';
+  }
 
   private baseURL:string='http://localhost:8080';
 
@@ -28,18 +34,23 @@ export class AppComponent implements OnInit{
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
 
-    ngOnInit(){
-      this.roomsearch= new FormGroup({
-        checkin: new FormControl(' '),
-        checkout: new FormControl(' ')
-      });
+  ngOnInit(){
+    this.roomsearch= new FormGroup({
+      checkin: new FormControl(' '),
+      checkout: new FormControl(' ')
+    });
 
- //     this.rooms=ROOMS;
-
+    this.welcomeService.getWelcomeMessage().subscribe(
+      (message) => {
+        this.welcomeMessage = message;
+      },
+      (error) => {
+        console.error('Error retrieving welcome message', error);
+      }
+    );
 
     const roomsearchValueChanges$ = this.roomsearch.valueChanges;
 
-    // subscribe to the stream
     roomsearchValueChanges$.subscribe(x => {
       this.currentCheckInVal = x.checkin;
       this.currentCheckOutVal = x.checkout;
