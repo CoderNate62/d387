@@ -15,6 +15,7 @@ export class AppComponent implements OnInit{
 
   // Adding a new field for the welcome message
   welcomeMessage: any;
+  public presentationTime: any; // Adding this field for the presentation time
 
   constructor(
     private httpClient: HttpClient,
@@ -54,6 +55,22 @@ export class AppComponent implements OnInit{
     roomsearchValueChanges$.subscribe(x => {
       this.currentCheckInVal = x.checkin;
       this.currentCheckOutVal = x.checkout;
+    });
+
+    this.getPresentationTime();
+  }
+
+  getPresentationTime() {
+    const year = 2023;
+    const month = 6;
+    const day = 4;
+    const hour = 15;
+    const minute = 0;
+    const originalTimeZone = 'America/New_York';
+    const url = `http://localhost:8080/presentation-time?year=${year}&month=${month}&day=${day}&hour=${hour}&minute=${minute}&originalTimeZone=${originalTimeZone}`;
+
+    this.httpClient.get(url, {responseType: 'text'}).subscribe((data) => {
+      this.presentationTime = data;
     });
   }
 

@@ -7,6 +7,7 @@ edu\wgu\d387_sample_code\entity\ReservationEntity.class
 edu\wgu\d387_sample_code\controller\HomeController.class
 edu\wgu\d387_sample_code\convertor\ReservationService.class
 edu\wgu\d387_sample_code\D387SampleCodeApplication.class
+edu\wgu\d387_sample_code\convertor\PresentationTime.class
 edu\wgu\d387_sample_code\service\LocalizationService.class
 edu\wgu\d387_sample_code\config\CORSConfig$1.class
 edu\wgu\d387_sample_code\convertor\ReservationServiceImpl.class
@@ -16,6 +17,7 @@ edu\wgu\d387_sample_code\rest\ResourceConstants.class
 edu\wgu\d387_sample_code\model\response\ReservableRoomResponse.class
 edu\wgu\d387_sample_code\config\DatabaseConfig.class
 edu\wgu\d387_sample_code\convertor\ReservationEntityToReservationResponseConverter.class
+edu\wgu\d387_sample_code\util\TimeConverter.class
 edu\wgu\d387_sample_code\model\request\ReservationRequest.class
 edu\wgu\d387_sample_code\convertor\RoomEntityToReservableRoomResponseConverter.class
 edu\wgu\d387_sample_code\convertor\RoomService.class

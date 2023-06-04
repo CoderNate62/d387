@@ -24,10 +24,10 @@
 <main id="wrapper">
   <div class="scene" id="welcome">
     <article class="content">
-
-
-
       <div class="row">
+        <div *ngIf="presentationTime" style="white-space: pre-line;">
+          {{presentationTime}}<br><br>
+        </div>
         <div class=""col-12>
           <div class="gallery">
             <img src="assets/images/intro_room.jpg" alt="Intro Gallery Room Sample Pictures">
